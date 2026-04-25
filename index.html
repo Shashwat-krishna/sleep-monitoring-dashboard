@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Monitoring Dashboard</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+    }
+
+    header {
+      background: linear-gradient(90deg, #2563eb, #06b6d4);
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 36px;
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: 16px;
+      color: #e2e8f0;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .section-title {
+      margin-top: 30px;
+      margin-bottom: 15px;
+      font-size: 24px;
+      color: #38bdf8;
+      border-left: 5px solid #38bdf8;
+      padding-left: 10px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #1e293b;
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #f8fafc;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 260px;
+      border: none;
+      border-radius: 10px;
+      background: white;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Health Monitoring Dashboard</h1>
+    <p>Live Sensor Data from Arduino Uno, ESP32 and ThingSpeak</p>
+  </header>
+
+  <div class="container">
+
+    <div class="section-title">Environmental Data</div>
+    <div class="card-grid">
+
+      <div class="card">
+        <h3>Temperature</h3>
+        <iframe src="https://thingspeak.com/channels/3345189/charts/1?api_key=G2HCYMX2I8J9QZ62&bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=20&type=line"></iframe>
+      </div>
+
+      <div class="card">
+        <h3>Humidity</h3>
+        <iframe src="https://thingspeak.com/channels/3345189/charts/2?api_key=G2HCYMX2I8J9QZ62&bgcolor=%23ffffff&color=%2300aaff&dynamic=true&results=20&type=line"></iframe>
+      </div>
+
+      <div class="card">
+        <h3>Distance</h3>
+        <iframe src="https://thingspeak.com/channels/3345189/charts/3?api_key=G2HCYMX2I8J9QZ62&bgcolor=%23ffffff&color=%2300cc66&dynamic=true&results=20&type=line"></iframe>
+      </div>
+
+    </div>
+
+    <div class="section-title">Health Data</div>
+    <div class="card-grid">
+
+      <div class="card">
+        <h3>Heart Rate</h3>
+        <iframe src="https://thingspeak.com/channels/3345189/charts/4?api_key=G2HCYMX2I8J9QZ62&bgcolor=%23ffffff&color=%23ff0066&dynamic=true&results=20&type=line"></iframe>
+      </div>
+
+      <div class="card">
+        <h3>SpO2</h3>
+        <iframe src="https://thingspeak.com/channels/3345189/charts/5?api_key=G2HCYMX2I8J9QZ62&bgcolor=%23ffffff&color=%239933ff&dynamic=true&results=20&type=line"></iframe>
+      </div>
+
+    </div>
+
+    <div class="section-title">Motion Data</div>
+    <div class="card-grid">
+
+      <div class="card">
+        <h3>Acceleration X</h3>
+        <iframe src="https://thingspeak.com/channels/3345189/charts/6?api_key=G2HCYMX2I8J9QZ62&bgcolor=%23ffffff&color=%23ff9900&dynamic=true&results=20&type=line"></iframe>
+      </div>
+
+      <div class="card">
+        <h3>Acceleration Y</h3>
+        <iframe src="https://thingspeak.com/channels/3345189/charts/7?api_key=G2HCYMX2I8J9QZ62&bgcolor=%23ffffff&color=%23009999&dynamic=true&results=20&type=line"></iframe>
+      </div>
+
+      <div class="card">
+        <h3>Acceleration Z</h3>
+        <iframe src="https://thingspeak.com/channels/3345189/charts/8?api_key=G2HCYMX2I8J9QZ62&bgcolor=%23ffffff&color=%236666ff&dynamic=true&results=20&type=line"></iframe>
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer>
+    Developed using Arduino Uno, ESP32, ThingSpeak and HTML Dashboard
+  </footer>
+
+</body>
+</html>

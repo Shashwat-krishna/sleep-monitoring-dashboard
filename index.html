@@ -17,7 +17,6 @@
       background: linear-gradient(90deg, #2563eb, #06b6d4);
       padding: 20px;
       text-align: center;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
     }
 
     header h1 {
@@ -27,8 +26,7 @@
 
     header p {
       margin-top: 8px;
-      font-size: 16px;
-      color: #e2e8f0;
+      color: #dbeafe;
     }
 
     .container {
@@ -46,36 +44,39 @@
 
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 20px;
     }
 
     .card {
       background: #1e293b;
       border-radius: 15px;
-      padding: 15px;
+      padding: 20px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      text-align: center;
     }
 
     .card h3 {
       margin-top: 0;
-      color: #f8fafc;
       font-size: 20px;
-      margin-bottom: 10px;
+      color: #f8fafc;
     }
 
-    iframe {
-      width: 100%;
-      height: 260px;
-      border: none;
-      border-radius: 10px;
-      background: white;
+    .value {
+      font-size: 36px;
+      font-weight: bold;
+      margin: 15px 0;
+      color: #38bdf8;
+    }
+
+    .time {
+      font-size: 14px;
+      color: #94a3b8;
     }
 
     footer {
       text-align: center;
       padding: 20px;
-      margin-top: 30px;
       color: #94a3b8;
       font-size: 14px;
     }
@@ -85,71 +86,110 @@
 
   <header>
     <h1>Health Monitoring Dashboard</h1>
-    <p>Live Sensor Data from Arduino Uno, ESP32 and ThingSpeak</p>
+    <p>Live Sensor Values from ThingSpeak</p>
   </header>
 
   <div class="container">
 
     <div class="section-title">Environmental Data</div>
     <div class="card-grid">
-
       <div class="card">
         <h3>Temperature</h3>
-        <iframe src="https://thingspeak.com/channels/3345189/charts/1?api_key=G2HCYMX2I8J9QZ62&bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=20&type=line"></iframe>
+        <div class="value" id="temp">--</div>
+        <div class="time" id="tempTime">Updating...</div>
       </div>
 
       <div class="card">
         <h3>Humidity</h3>
-        <iframe src="https://thingspeak.com/channels/3345189/charts/2?api_key=G2HCYMX2I8J9QZ62&bgcolor=%23ffffff&color=%2300aaff&dynamic=true&results=20&type=line"></iframe>
+        <div class="value" id="hum">--</div>
+        <div class="time" id="humTime">Updating...</div>
       </div>
 
       <div class="card">
         <h3>Distance</h3>
-        <iframe src="https://thingspeak.com/channels/3345189/charts/3?api_key=G2HCYMX2I8J9QZ62&bgcolor=%23ffffff&color=%2300cc66&dynamic=true&results=20&type=line"></iframe>
+        <div class="value" id="dist">--</div>
+        <div class="time" id="distTime">Updating...</div>
       </div>
-
     </div>
 
     <div class="section-title">Health Data</div>
     <div class="card-grid">
-
       <div class="card">
         <h3>Heart Rate</h3>
-        <iframe src="https://thingspeak.com/channels/3345189/charts/4?api_key=G2HCYMX2I8J9QZ62&bgcolor=%23ffffff&color=%23ff0066&dynamic=true&results=20&type=line"></iframe>
+        <div class="value" id="hr">--</div>
+        <div class="time" id="hrTime">Updating...</div>
       </div>
 
       <div class="card">
         <h3>SpO2</h3>
-        <iframe src="https://thingspeak.com/channels/3345189/charts/5?api_key=G2HCYMX2I8J9QZ62&bgcolor=%23ffffff&color=%239933ff&dynamic=true&results=20&type=line"></iframe>
+        <div class="value" id="spo2">--</div>
+        <div class="time" id="spo2Time">Updating...</div>
       </div>
-
     </div>
 
     <div class="section-title">Motion Data</div>
     <div class="card-grid">
-
       <div class="card">
         <h3>Acceleration X</h3>
-        <iframe src="https://thingspeak.com/channels/3345189/charts/6?api_key=G2HCYMX2I8J9QZ62&bgcolor=%23ffffff&color=%23ff9900&dynamic=true&results=20&type=line"></iframe>
+        <div class="value" id="ax">--</div>
+        <div class="time" id="axTime">Updating...</div>
       </div>
 
       <div class="card">
         <h3>Acceleration Y</h3>
-        <iframe src="https://thingspeak.com/channels/3345189/charts/7?api_key=G2HCYMX2I8J9QZ62&bgcolor=%23ffffff&color=%23009999&dynamic=true&results=20&type=line"></iframe>
+        <div class="value" id="ay">--</div>
+        <div class="time" id="ayTime">Updating...</div>
       </div>
 
       <div class="card">
         <h3>Acceleration Z</h3>
-        <iframe src="https://thingspeak.com/channels/3345189/charts/8?api_key=G2HCYMX2I8J9QZ62&bgcolor=%23ffffff&color=%236666ff&dynamic=true&results=20&type=line"></iframe>
+        <div class="value" id="az">--</div>
+        <div class="time" id="azTime">Updating...</div>
       </div>
-
     </div>
 
   </div>
 
   <footer>
-    Developed using Arduino Uno, ESP32, ThingSpeak and HTML Dashboard
+    Live updates every 15 seconds from ThingSpeak
   </footer>
+
+  <script>
+    async function fetchData() {
+      const url = "https://api.thingspeak.com/channels/3345189/feeds/last.json?api_key=G2HCYMX2I8J9QZ62";
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        const time = new Date(data.created_at).toLocaleString();
+
+        document.getElementById("temp").innerText = data.field1 + " °C";
+        document.getElementById("hum").innerText = data.field2 + " %";
+        document.getElementById("dist").innerText = data.field3 + " cm";
+        document.getElementById("hr").innerText = data.field4 + " BPM";
+        document.getElementById("spo2").innerText = data.field5 + " %";
+        document.getElementById("ax").innerText = data.field6;
+        document.getElementById("ay").innerText = data.field7;
+        document.getElementById("az").innerText = data.field8;
+
+        document.getElementById("tempTime").innerText = "Updated: " + time;
+        document.getElementById("humTime").innerText = "Updated: " + time;
+        document.getElementById("distTime").innerText = "Updated: " + time;
+        document.getElementById("hrTime").innerText = "Updated: " + time;
+        document.getElementById("spo2Time").innerText = "Updated: " + time;
+        document.getElementById("axTime").innerText = "Updated: " + time;
+        document.getElementById("ayTime").innerText = "Updated: " + time;
+        document.getElementById("azTime").innerText = "Updated: " + time;
+
+      } catch (error) {
+        console.log("Error fetching data:", error);
+      }
+    }
+
+    fetchData();
+    setInterval(fetchData, 15000);
+  </script>
 
 </body>
 </html>
